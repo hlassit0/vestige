@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vestiary | My Closet</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <div class="brand">Vestiary</div>
+        <nav>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="mycloset.html">My Closet</a></li>
+            <li><a href="savedoutfits.html">Saved Outfits</a></li>
+            <li><a href="outfitplanner.html">Outfit Planner</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="section-header">
+          <h1>My Closet</h1>
+          <p>Organize every piece with quick filters and smart sorting.</p>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label for="filter-type">Type</label>
+            <select id="filter-type" name="filter-type">
+              <option value="all">All Types</option>
+              <option value="tops">Tops</option>
+              <option value="bottoms">Bottoms</option>
+              <option value="layers">Layers</option>
+              <option value="shoes">Shoes</option>
+              <option value="accessories">Accessories</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-season">Season</label>
+            <select id="filter-season" name="filter-season">
+              <option value="all">All Seasons</option>
+              <option value="spring">Spring</option>
+              <option value="summer">Summer</option>
+              <option value="fall">Fall</option>
+              <option value="winter">Winter</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="sort-items">Sort</label>
+            <select id="sort-items" name="sort-items">
+              <option value="alphabetical">Alphabetical</option>
+              <option value="recently-worn">Recently Worn</option>
+              <option value="not-recently-worn">Not Recently Worn</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="closet-items" class="grid closet" aria-live="polite"></div>
+        <template id="closet-item-template">
+          <article class="item-card" data-expanded="false">
+            <div class="card-summary" role="button" aria-expanded="false" tabindex="0">
+              <figure class="item-image">
+                <img src="" alt="" />
+              </figure>
+              <h3></h3>
+            </div>
+            <div class="card-info" hidden>
+              <p class="meta details"></p>
+              <p class="meta last-worn"></p>
+              <div class="card-actions">
+                <button class="button button-ghost" type="button" data-action="edit">Edit</button>
+                <button class="button button-danger" type="button" data-action="remove">Remove</button>
+              </div>
+            </div>
+          </article>
+        </template>
+        <p class="empty-state" id="closet-empty-state">Add a few photos to start building your wardrobe view.</p>
+        <button id="open-item-modal" class="fab" type="button" aria-haspopup="dialog" aria-controls="item-modal">+</button>
+      </section>
+    </main>
+
+    <div id="item-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-backdrop" data-close="item-modal"></div>
+      <div class="modal-content" role="document">
+        <button class="modal-close" type="button" data-close="item-modal" aria-label="Close add item form">&times;</button>
+        <form id="add-item-form" class="form-card" novalidate>
+          <h2>Add Closet Item</h2>
+          <div class="form-row">
+            <label for="item-name">Item Name</label>
+            <input id="item-name" name="item-name" type="text" placeholder="Soft Black Turtleneck" required />
+          </div>
+          <div class="form-row">
+            <label for="item-type">Type</label>
+            <select id="item-type" name="item-type" required>
+              <option value="">Choose type</option>
+              <option value="tops">Top</option>
+              <option value="bottoms">Bottom</option>
+              <option value="layers">Layer</option>
+              <option value="shoes">Shoes</option>
+              <option value="accessories">Accessory</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="item-color">Color Notes</label>
+            <input id="item-color" name="item-color" type="text" placeholder="Black" />
+          </div>
+          <div class="form-row">
+            <label for="item-season">Season</label>
+            <select id="item-season" name="item-season">
+              <option value="all">All Season</option>
+              <option value="spring">Spring</option>
+              <option value="summer">Summer</option>
+              <option value="fall">Fall</option>
+              <option value="winter">Winter</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="item-image">Item Photo</label>
+            <input id="item-image" name="item-image" type="file" accept="image/*" capture="environment" required />
+            <div id="item-image-preview" class="image-preview" aria-live="polite"></div>
+          </div>
+          <div class="form-row form-worn-row" id="item-worn-controls" hidden>
+            <span class="form-helper" id="item-last-worn-text">Last worn: —</span>
+            <button class="button button-ghost" type="button" id="item-toggle-worn-btn">Mark Worn Today</button>
+          </div>
+          <div class="modal-actions">
+            <button class="button" type="submit">Save Item</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-inner">
+        <span>&copy; 2025 Vestiary | Created by Heather Lassiter</span>
+        <div class="validation-links">
+          <!-- HTML Validation: https://validator.w3.org/ -->
+          <!-- CSS Validation: https://jigsaw.w3.org/css-validator/ -->
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

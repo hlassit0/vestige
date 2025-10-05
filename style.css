@@ -1,0 +1,701 @@
+/*
+ * Global Theme Tokens
+ * --------------------------------------------------
+ * Define the neutral palette used across all pages.
+ */
+:root {
+  --white: #ffffff;
+  --cream: #f9f6f1;
+  --taupe: #d8cfc4;
+  --text-dark: #2f2f2f;
+  --accent: #c8bca8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/*
+ * Base Layout & Typography
+ * --------------------------------------------------
+ * Set default font, colors, and reset spacing.
+ */
+body {
+  margin: 0;
+  font-family: "Lato", "Helvetica Neue", sans-serif;
+  background-color: var(--cream);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  color: var(--accent);
+}
+
+/* Flanking chrome for header/footer including subtle borders */
+header,
+footer {
+  background-color: var(--white);
+  border-top: 1px solid var(--taupe);
+  border-bottom: 1px solid var(--taupe);
+}
+
+header {
+  padding: 1.5rem 0;
+}
+
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  font-weight: 500;
+  padding-bottom: 0.2rem;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus {
+  border-color: var(--accent);
+}
+
+main {
+  padding: 3rem 0;
+}
+
+.section {
+  max-width: 960px;
+  margin: 0 auto 3rem auto;
+  padding: 0 1.5rem;
+}
+
+.section-header {
+  margin-bottom: 1.5rem;
+}
+
+.section-header h1,
+.section-header h2 {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Hero on the home page: centered card with soft elevation */
+.hero {
+  text-align: center;
+  padding: 4rem 1.5rem 3rem;
+  background-color: var(--white);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(47, 47, 47, 0.08);
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.hero p {
+  margin: 0.5rem 0;
+}
+
+/* Responsive grid helper reused for marketing content */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Generic marketing card styling */
+.card {
+  background-color: var(--white);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 12px 24px rgba(47, 47, 47, 0.06);
+  border: 1px solid rgba(200, 188, 168, 0.4);
+}
+
+/* Modal form layout shared by closet + outfit editors */
+.form-card {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.form-card h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  letter-spacing: 0.03em;
+}
+
+/* Individual form rows keep label/input spacing consistent */
+.form-row {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.form-row label {
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid rgba(200, 188, 168, 0.7);
+  background-color: var(--cream);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(200, 188, 168, 0.25);
+  outline: none;
+}
+
+.form-row textarea {
+  resize: vertical;
+}
+
+/* Supplemental controls shown only while editing last-worn state */
+.form-worn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid rgba(200, 188, 168, 0.35);
+}
+
+.form-helper {
+  font-size: 0.95rem;
+  color: rgba(47, 47, 47, 0.75);
+}
+
+.form-worn-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Highlight active actions (e.g., when last-worn already set today) */
+.button.is-active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+}
+
+/* File input preview pane used inside edit modals */
+.image-preview {
+  border: 1px dashed rgba(200, 188, 168, 0.6);
+  border-radius: 14px;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.6);
+  color: rgba(47, 47, 47, 0.55);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.image-preview:empty::before {
+  content: "No image selected yet";
+}
+
+.image-preview img {
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 12px 28px rgba(47, 47, 47, 0.18);
+}
+
+.card h3 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.card p {
+  margin: 0;
+}
+
+/* Bulleted callouts on the marketing page */
+.list {
+  background-color: var(--white);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 20px rgba(47, 47, 47, 0.05);
+  border: 1px solid rgba(200, 188, 168, 0.4);
+}
+
+.list ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+/* Button variants shared by cards and modals */
+.button {
+  display: inline-block;
+  padding: 0.65rem 1.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--taupe);
+  background-color: transparent;
+  color: var(--text-dark);
+  letter-spacing: 0.03em;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.button:hover,
+.button:focus {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+}
+
+.button-ghost {
+  background-color: rgba(200, 188, 168, 0.12);
+  border-color: rgba(200, 188, 168, 0.4);
+}
+
+.button-ghost:hover,
+.button-ghost:focus {
+  background-color: rgba(200, 188, 168, 0.24);
+  border-color: rgba(200, 188, 168, 0.6);
+  color: var(--text-dark);
+}
+
+.button-danger {
+  border-color: rgba(186, 78, 78, 0.4);
+  color: #8a2f2f;
+}
+
+.button-danger:hover,
+.button-danger:focus {
+  background-color: #b55252;
+  border-color: #b55252;
+  color: var(--white);
+}
+
+/* Filter bar arrangement on data-heavy pages */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+/* Floating Action Button */
+.fab {
+  position: fixed;
+  right: 1.75rem;
+  bottom: 1.75rem;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--accent);
+  color: var(--white);
+  font-size: 2rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16px 35px rgba(47, 47, 47, 0.18);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.fab:hover,
+.fab:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(47, 47, 47, 0.22);
+  background-color: #b3a68f;
+  outline: none;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.modal.is-visible {
+  display: flex;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(47, 47, 47, 0.35);
+}
+
+.modal-content {
+  position: relative;
+  background: var(--white);
+  border-radius: 20px;
+  padding: 2rem;
+  max-width: 420px;
+  width: min(90%, 420px);
+  box-shadow: 0 30px 60px rgba(47, 47, 47, 0.2);
+  z-index: 1;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: rgba(47, 47, 47, 0.6);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.modal-actions .button {
+  min-width: 140px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 160px;
+}
+
+.filter-group label {
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+.filter-group select {
+  padding: 0.5rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--taupe);
+  background-color: var(--white);
+  font-family: inherit;
+}
+
+/* Generic gap-based grid; overridden per context */
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.grid.closet,
+.grid.outfits {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.item-card figure,
+.outfit-card figure {
+  margin: 0;
+}
+
+/* Interactive library cards: neutral shell that animates on hover/focus */
+.item-card,
+.outfit-card {
+  background-color: var(--white);
+  border-radius: 18px;
+  padding: 1.25rem;
+  box-shadow: 0 12px 24px rgba(47, 47, 47, 0.05);
+  border: 1px solid rgba(200, 188, 168, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 240px;
+  min-height: 340px;
+  margin: 0 auto;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.item-card::after,
+.outfit-card::after {
+  content: "";
+  position: absolute;
+  inset: -40% -40% auto;
+  height: 130%;
+  background: radial-gradient(circle at top, rgba(200, 188, 168, 0.18), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.item-card:hover,
+.item-card:focus-within,
+.outfit-card:hover,
+.outfit-card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 30px rgba(47, 47, 47, 0.12);
+}
+
+.item-card:hover::after,
+.item-card:focus-within::after,
+.outfit-card:hover::after,
+.outfit-card:focus-within::after {
+  opacity: 1;
+}
+
+/* Summary panel stays visible while details collapse inside card-info */
+.card-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.card-summary figure {
+  margin: 0;
+}
+
+.card-summary h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+
+.card-summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.card-summary:hover h3,
+.item-card[data-expanded="true"] .card-summary h3,
+.outfit-card[data-expanded="true"] .card-summary h3 {
+  color: var(--accent);
+}
+
+/* Detail stack stays static unless the card enters editing state */
+.card-info {
+  display: grid;
+  gap: 0.35rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(200, 188, 168, 0.35);
+  animation: fadeIn 0.2s ease;
+}
+
+/* Scroll detail panel only while editing */
+.card-info.is-editing {
+  max-height: 240px;
+  overflow-y: auto;
+  padding-right: 0.35rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(200, 188, 168, 0.6) rgba(200, 188, 168, 0.15);
+}
+
+.card-info.is-editing::-webkit-scrollbar {
+  width: 6px;
+}
+
+.card-info.is-editing::-webkit-scrollbar-track {
+  background: rgba(200, 188, 168, 0.15);
+  border-radius: 999px;
+}
+
+.card-info.is-editing::-webkit-scrollbar-thumb {
+  background: rgba(200, 188, 168, 0.6);
+  border-radius: 999px;
+}
+
+.card-info[hidden] {
+  display: none;
+}
+
+.card-info .meta {
+  font-size: 0.9rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.item-image {
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(135deg, rgba(233, 227, 216, 0.45), rgba(255, 255, 255, 0.9));
+  aspect-ratio: 4 / 5;
+  max-height: 200px;
+  border: 1px solid rgba(200, 188, 168, 0.35);
+}
+
+.item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder-image {
+  border-radius: 12px;
+  background: repeating-linear-gradient(135deg, #e5e1da, #e5e1da 12px, #f5f2ec 12px, #f5f2ec 24px);
+  min-height: 140px;
+}
+
+.sticker-display {
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(233, 227, 216, 0.45), rgba(255, 255, 255, 0.9));
+  border: 1px solid rgba(200, 188, 168, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  max-height: 200px;
+}
+
+.sticker-display img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+
+.card-actions .button {
+  margin-top: 0;
+  flex: 1 1 120px;
+  text-align: center;
+}
+
+.meta {
+  font-size: 0.95rem;
+  color: rgba(47, 47, 47, 0.7);
+}
+
+.empty-state {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  color: rgba(47, 47, 47, 0.6);
+  text-align: center;
+}
+
+.stars {
+  font-size: 1.1rem;
+  letter-spacing: 0.2rem;
+  color: rgba(47, 47, 47, 0.2);
+}
+
+.planner-board {
+  display: grid;
+  gap: 2rem;
+}
+
+.mood-board,
+.canvas-area {
+  background-color: var(--white);
+  border-radius: 18px;
+  padding: 2rem;
+  border: 1px dashed var(--taupe);
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: rgba(47, 47, 47, 0.7);
+}
+
+.canvas-area {
+  min-height: 320px;
+  border-style: solid;
+}
+
+footer {
+  margin-top: 3rem;
+}
+
+.footer-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.validation-links {
+  font-size: 0.85rem;
+  color: rgba(47, 47, 47, 0.6);
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  nav ul {
+    gap: 1rem;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-group {
+    width: 100%;
+  }
+}
